@@ -1,0 +1,706 @@
+/* The landing page's styles. Colors, fonts and spaces are the app's (tokens.css, made from
+   design.py). What a marketing page needs on top of that is in the block below, and
+   nowhere else. */
+
+:root {
+  /* Bigger type and gaps than the app has: one idea per screen. */
+  --lp-size-hero: clamp(64px, 13vw, 144px);
+  --lp-size-lead: clamp(20px, 2.4vw, 28px);
+  --lp-size-headline: clamp(44px, 7.4vw, 104px);
+  --lp-size-giant: min(36vw, 46vh);
+  --lp-space-section: clamp(64px, 12vh, 128px);
+
+  /* Each chapter's background, and text for the light ones. */
+  --lp-light: #f7f5f0;
+  --lp-sunrise: linear-gradient(#1b1210, #45221a 34%, #9a4a2b 68%, #eba566);
+  --lp-cool: linear-gradient(#e4edf5, #c9dbea);
+  --lp-warm: linear-gradient(#fdeedd, #f4b680);
+  --lp-gold: linear-gradient(#f7ecc9, #ebd188);
+  --lp-coffee: linear-gradient(#4b3832, #1e1411);
+  --lp-morning: linear-gradient(var(--sb-bg), #45221a 38%, #8f4327 72%, #eba566);
+  --lp-glow: #45431f;
+  --lp-ink: #391914;
+  --lp-ink-secondary: #57532f;
+  --lp-cream: #fdeedd;
+  --lp-paper: #ffffff;
+  --lp-line: #dedac7;
+  --lp-phone: linear-gradient(var(--sb-bg), #2b1a14);
+
+  /* Between chapters, one background turns into the next over this much of the page, like
+     milk going into coffee. They start see-through, so they lie over what came before. */
+  --lp-blend: 30vh;
+  --lp-blend-to-sunrise: rgb(247 245 240 / 0), #cfc0ae 24%, #8a7062 50%, #4b3832 74%, #1b1210;
+  --lp-blend-to-cool: rgb(235 165 102 / 0), rgb(243 201 160 / .9) 34%, #ece3da 66%, #e4edf5;
+  --lp-blend-to-warm: rgb(235 165 102 / 0), #f3c9a0 40%, #fdeedd;
+  --lp-blend-to-gold: #f4b680, #f7ecc9;
+  --lp-blend-to-coffee: #ebd188, #a98a5c 45%, #4b3832;
+
+  /* The hero's drifting columns. */
+  --lp-column: max(208px, (100vw - 6 * var(--sb-space-md)) / 5);   /* five fit, gaps included */
+}
+
+/* ---- Base ---------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+
+body {
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font: 400 var(--sb-size-body)/1.5 var(--sb-font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1 { font-family: var(--sb-font-title); font-weight: var(--sb-weight-title); }
+h2, h3 { font-weight: var(--sb-weight-section); }
+strong { font-weight: var(--sb-weight-strong); }
+
+/* Each section brings its own background, and a chapter's blend sits just above it, over the
+   end of the section before. They're part of the page, so they can't lag behind the words,
+   however fast someone scrolls. */
+.intro, .chapter { position: relative; }
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--lp-blend);
+  margin-bottom: -2px;             /* no hairline between the two */
+  background: linear-gradient(var(--blend));
+  pointer-events: none;
+}
+
+/* The one main button. */
+.button {
+  display: inline-block;
+  padding: 12px var(--sb-space-lg);
+  border-radius: var(--sb-radius-button);
+  background: var(--sb-accent);
+  color: var(--sb-on-accent);
+  font-weight: var(--sb-weight-strong);
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.button:active { background: var(--sb-accent-pressed); }
+.button:focus-visible { outline: 2px solid var(--sb-text); outline-offset: 4px; }
+@media (hover: hover) {
+  .button:hover { background: var(--sb-accent-hover); }
+  .small-link:hover, .corner a:hover, .logo:hover, .scroll-hint:hover { text-decoration: underline; }
+}
+
+/* The slim bar, in the app's own top bar colors. It takes up no space in the page (height: 0);
+   the chapters leave --bar free at the top of the screen. */
+:root { --bar: 48px; }
+.bar { position: sticky; top: 0; z-index: 5; height: 0; }
+.bar > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 max(var(--sb-space-md), (100vw - 1040px) / 2);
+  background: var(--sb-bar);
+  visibility: hidden;
+  translate: 0 -100%;
+}
+.bar.shown > div { visibility: visible; translate: 0 0; }
+#intro, #briefing { scroll-margin-top: var(--bar); }     /* links stop below the bar */
+[tabindex="-1"]:focus { outline: none; }
+.logo { display: flex; align-items: center; gap: var(--sb-space-sm); color: var(--sb-bar-text); font: var(--sb-weight-title) 20px/var(--bar) var(--sb-font-title); text-decoration: none; }
+.logo svg { width: 22px; height: 28px; margin-top: -4px; stroke: var(--sb-parchment); stroke-width: 1.5; }
+.bar .button { padding: 6px 14px; font-size: var(--sb-size-small); }
+
+/* The cup, the same drawing as the app's. Only the steam moves. */
+.cup { display: block; width: 92px; height: 116px; stroke: var(--sb-accent); }
+.cup .steam { opacity: .5; stroke-width: 1.1; }
+
+/* ---- Pieces of Brewed's screen --------------------------------------------------- */
+/* Made-up data. The hero shows them in gray (.gray); the chapters show them in color. */
+.card {
+  padding: var(--sb-space-md);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius-card);
+  background: var(--sb-surface);
+  font-size: var(--sb-size-small);
+  color: var(--sb-text-secondary);
+}
+.card p + p { margin-top: var(--sb-space-xs); }
+.card strong { display: block; color: var(--sb-text); font-size: var(--sb-size-body); line-height: 1.4; }
+.card .top { display: flex; justify-content: space-between; gap: var(--sb-space-sm); }
+.card .tag {
+  display: inline-block;
+  padding: 0 var(--sb-space-sm);
+  border-radius: var(--sb-radius-sm);
+  background: var(--sb-surface-raised);
+}
+.card .fake-button {
+  display: inline-block;
+  margin-top: var(--sb-space-sm);
+  padding: var(--sb-space-xs) 12px;
+  border: 1px solid var(--sb-border-strong);
+  border-radius: var(--sb-radius-button);
+  color: var(--sb-text);
+}
+.card .rule { margin-top: var(--sb-space-sm); padding-top: var(--sb-space-sm); border-top: 1px solid var(--sb-border); }
+.card .day { display: flex; gap: var(--sb-space-md); align-items: center; }
+.card .day b { font-weight: var(--sb-weight-strong); font-size: var(--sb-size-title); line-height: 1; color: var(--sb-text); }
+.dot::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--dot, var(--sb-warmth-frozen));
+}
+.hot { --dot: var(--sb-warmth-hot); }
+.warm { --dot: var(--sb-warmth-warm); }
+.cooling { --dot: var(--sb-warmth-cooling); }
+.cold { --dot: var(--sb-warmth-cold); }
+
+/* Gray version. It swaps the colors instead of using filter: grayscale(), which would make
+   the browser repaint every card on every frame. */
+.gray .dot { --dot: var(--sb-text-secondary); }
+
+/* ---- 1. Hero ----------------------------------------------------------------------- */
+/* 90% of the screen, so the intro's headline always peeks in below it. */
+.hero-scroll { --hero: max(90vh, 340px); position: relative; }
+@supports (height: 100svh) { .hero-scroll { --hero: max(90svh, 340px); } }
+.hero {
+  position: relative;
+  height: var(--hero);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* Each column has two layers so two movements can add up: .column moves as you scroll
+   (main.js) and .track drifts on its own (the animation below). */
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  gap: var(--sb-space-md);
+}
+.column { flex: none; width: var(--lp-column); }
+.track { display: flex; flex-direction: column; }
+.track > .card { margin-bottom: var(--sb-space-md); }
+
+/* main.js repeats each column's cards and then adds .drift. Half the track is one full
+   set, so moving by half lands on an identical picture and the loop has no jump. */
+.drift .track { animation: drift var(--time, 80s) linear infinite; will-change: transform; }
+.drift .down .track { animation-direction: reverse; }
+.away .track, .away .steam { animation-play-state: paused; }   /* scrolled past: stop working */
+@keyframes drift { to { transform: translate3d(0, -50%, 0); } }
+
+/* Darkens the cards, most in the middle, so the words on top stay easy to read. */
+.columns::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--sb-bg), transparent 24%, transparent 76%, var(--sb-bg)),
+    radial-gradient(ellipse 40% 58% at 50% 52%, var(--sb-bg) 54%, transparent 100%),
+    rgb(30 20 17 / .4);
+}
+
+.hero-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--sb-space-lg);
+  text-align: center;
+}
+.hero-text h1 { margin-top: var(--sb-space-md); font-size: var(--lp-size-hero); line-height: 1; letter-spacing: -.03em; }
+.hero-text .lead { margin-top: var(--sb-space-md); font-size: var(--lp-size-lead); line-height: 1.3; }
+.hero-text .button { margin-top: var(--sb-space-xl); }
+.hero-text .fine { margin-top: var(--sb-space-md); max-width: 320px; font-size: var(--sb-size-small); color: var(--sb-text-secondary); }
+
+/* For people who don't need the tour. Plain small text, so it doesn't compete with the button. */
+.corner { position: absolute; top: var(--sb-space-xs); right: var(--sb-space-sm); display: flex; }
+.corner a { padding: 12px; font-size: var(--sb-size-small); color: var(--sb-text-secondary); text-decoration: none; text-underline-offset: 3px; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  padding: 12px var(--sb-space-lg);
+  font-size: var(--sb-size-small);
+  line-height: 1.2;
+  color: var(--sb-text);
+  text-decoration: none;
+  transition: opacity .3s ease, visibility .3s;
+}
+.scroll-hint svg { width: 18px; height: 18px; stroke: var(--sb-accent); stroke-width: 1.5; }
+.scroll-hint.gone { opacity: 0; visibility: hidden; }
+.corner a:focus-visible, .scroll-hint:focus-visible, .logo:focus-visible, .small-link:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: -2px; }
+
+/* With motion on, the hero stays put while the intro slides up over it. */
+.moving .hero-scroll { height: calc(2 * var(--hero)); margin-bottom: calc(-1 * var(--hero)); }
+.moving .hero { position: sticky; top: 0; }
+
+/* ---- 2. Intro ---------------------------------------------------------------------- */
+/* A light sheet with its headline right at the top. The next chapter's blend covers its last
+   stretch, so only the space below that is padding. */
+.intro {
+  display: grid;
+  justify-items: center;
+  padding: var(--sb-space-lg) var(--sb-space-lg) calc(var(--lp-blend) + var(--sb-space-sm));
+  border-radius: 28px 28px 0 0;
+  background: var(--lp-light);
+  color: var(--lp-ink);
+}
+.intro-text { position: relative; width: min(1040px, 100%); }
+.intro h2 { max-width: 11.5em; font-size: min(var(--lp-size-headline), 94px); line-height: 1.02; letter-spacing: -.04em; }
+.intro h2 span { display: inline-block; }      /* a new line per sentence when there's room */
+.intro p { max-width: 34em; font-size: var(--lp-size-lead); line-height: 1.4; color: var(--lp-ink-secondary); text-wrap: balance; }
+.intro p + p { margin-top: var(--sb-space-sm); }
+.intro h2 + p { margin-top: var(--sb-space-xl); }
+
+/* The sticker sits on the sheet's top edge, so it peeks in too. */
+.intro .sticker { position: absolute; right: 0; top: -132px; }
+.sticker { display: block; width: 120px; rotate: 8deg; filter: drop-shadow(0 6px 10px rgb(28 26 24 / .18)); }
+.sticker .edge { stroke: var(--lp-paper); stroke-width: 4.6; }
+.sticker .ink { stroke: var(--lp-ink); stroke-width: 1.2; }
+.sticker .ink use:last-child { fill: var(--sb-accent); }
+.sticker .face { stroke: var(--lp-ink); stroke-width: 1.2; }
+
+/* ---- 3. The morning briefing ---------------------------------------------------------- */
+.briefing { --blend: var(--lp-blend-to-sunrise); color: var(--lp-cream); }
+.briefing .stage { background: var(--lp-sunrise); padding: var(--lp-space-section) var(--sb-space-lg); overflow: clip; }
+.giant { font-size: var(--lp-size-headline); line-height: 1; letter-spacing: -.045em; text-align: center; }
+.blurred { display: none; }
+.scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(48px, 9vw, 128px);
+  margin-top: var(--sb-space-xxl);
+}
+.copy { max-width: 400px; }
+.copy .lead { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -.025em; font-weight: var(--sb-weight-strong); text-wrap: balance; }
+.copy p + p { margin-top: var(--sb-space-md); font-size: 18px; }
+
+.phone {
+  flex: none;
+  height: min(640px, 78vh);
+  aspect-ratio: 9 / 19;
+  padding: var(--sb-space-xxl) 12px;
+  border: 8px solid var(--sb-surface-raised);
+  border-radius: 48px;
+  background: var(--lp-phone);
+  box-shadow: 0 32px 64px rgb(0 0 0 / .4), 0 0 0 1px var(--sb-border-strong);
+  color: var(--sb-text);
+  text-align: center;
+}
+.lock-date { font-size: var(--sb-size-small); }
+.lock-time { font-size: 80px; font-weight: var(--sb-weight-strong); line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.notification { margin-top: var(--sb-space-xl); text-align: left; }
+.notification strong { margin: 6px 0; }
+.spot { position: relative; }
+.highlight { position: absolute; inset: -4px -8px; border: 2px solid var(--sb-accent); border-radius: var(--sb-radius-button); }
+
+/* With motion on: a tall chapter with the scene held in place, layers on top of each other. */
+.moving .briefing { height: 460vh; height: 460svh; }
+.moving .stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
+.moving .giant {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -.62em;
+  font-size: var(--lp-size-giant);
+  line-height: 1.2;
+  white-space: nowrap;
+  will-change: transform;
+}
+.moving .scene { position: absolute; inset: 0; margin: 0; }
+.moving .blurred {
+  position: absolute;
+  inset: 0 -10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: .4;
+  filter: blur(10px);             /* drawn once, then only moved */
+  will-change: transform;
+}
+.blurred .card { flex: none; width: 260px; scale: 1.3; }
+.blurred .card:nth-child(odd) { translate: 0 -24vh; }
+.blurred .card:nth-child(even) { translate: 0 22vh; }
+
+/* Laptops: the phone is drawn at its zoomed-in size and starts out smaller (main.js), so
+   its text is sharp when the highlight lands. */
+@media (min-width: 641px) {
+  .moving .phone { scale: .74; height: 836px; }
+  .moving .scene { padding-top: calc(var(--bar) + 20px); }     /* the phone's date clears the bar */
+  .moving .notification { font-size: var(--sb-size-body); }
+  .moving .notification strong { font-size: 22px; }
+}
+
+/* ---- Words on one side, a picture on the other (chapters 4 and 5) -------------------------- */
+.split {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  min-height: 100vh;
+  padding: var(--sb-space-xxl) max(var(--sb-space-lg), (100vw - 1040px) / 2);
+}
+.moving .split { padding: calc(var(--bar) + var(--sb-space-md)) max(var(--sb-space-lg), (100vw - 1040px) / 2) var(--sb-space-md); }
+.words h2 { font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+.words p { margin-top: var(--sb-space-lg); max-width: 26em; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; text-wrap: balance; }
+
+/* ---- 4. Know who's going cold ------------------------------------------------------------ */
+.warmth { --blend: var(--lp-blend-to-warm); color: var(--lp-ink); }
+.moving .warmth { --blend: var(--lp-blend-to-cool); }     /* with motion on, it starts out cold */
+.warmth .stage {
+  background: var(--lp-cool);
+  --warmth: 1;                     /* finished; main.js counts it up from 0 */
+}
+/* Two more backgrounds lie over the cool one: cream, then warm. main.js raises --warmth from
+   0 to 1 as people warm up, which brings in the cream first (blue straight to orange would
+   turn gray in the middle). */
+.warmth .stage::before, .warmth .stage::after { content: ""; position: absolute; inset: 0; }
+.warmth .stage::before { background: var(--lp-cream); opacity: calc(var(--warmth) * 2); }
+.warmth .stage::after { background: var(--lp-warm); opacity: calc(var(--warmth) * 2 - 1); }
+.warmth .words, .people { position: relative; z-index: 1; }
+
+/* A dot is an <i>. The four with a story sit in a .person, next to their label. */
+.people { --grow: 1.5; height: min(640px, 76vh); }
+.people > * { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
+.people i {
+  display: block;
+  width: calc(var(--s, 30) * var(--grow) * 1px);
+  aspect-ratio: 1;
+  border: 2px solid var(--lp-paper);
+  border-radius: 50%;
+  background: var(--dot);
+  translate: -50% -50%;
+  transition: background-color .5s ease, scale .5s cubic-bezier(.3, 2.2, .6, 1);
+}
+.person { width: 0; height: 0; }
+.person span {
+  position: absolute;
+  top: 0;
+  left: calc(21px * var(--grow));
+  translate: 0 -50%;
+  padding: 6px 12px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-bg);         /* its own dark background, so it reads the same on blue and orange */
+  color: var(--sb-text);
+  font-size: 18px;
+  font-weight: var(--sb-weight-strong);
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: opacity .25s ease, scale .35s cubic-bezier(.3, 1.8, .6, 1);
+  transform-origin: left;
+}
+.person.left span { left: auto; right: calc(21px * var(--grow)); transform-origin: right; }
+.person b { font-weight: var(--sb-weight-section); color: var(--sb-accent); }
+.next i { outline: 2px solid var(--dot); outline-offset: 4px; }     /* the one to reach out to */
+
+/* Before and after. .waiting is a dot whose turn hasn't come. */
+.quiet, .waiting .now { visibility: hidden; opacity: 0; scale: .9; }
+.waiting .quiet { visibility: visible; opacity: 1; scale: 1; }
+.people .waiting { --dot: var(--sb-warmth-cold); }
+.people i.waiting, .waiting i { scale: .8; }
+.waiting.next i { outline-color: transparent; }
+
+.moving .warmth { height: 480vh; height: 480svh; }
+
+/* ---- 5. Internship finder ------------------------------------------------------------------ */
+/* From here on, a blend gets its own space (the margin) instead of lying over the end of the
+   chapter before, which is where its last word is. */
+.finder, .outreach { --gap: calc(var(--lp-blend) / 2); margin-top: var(--gap); }
+.finder::before, .outreach::before { height: calc(var(--gap) + 4px); }
+.finder { --blend: var(--lp-blend-to-gold); color: var(--lp-ink); }
+.finder .stage { background: var(--lp-gold); overflow: clip; }
+.finder .split { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
+.finder .words { order: 1; }       /* first for screen readers, but shown after the deck */
+
+/* All the cards share one spot. --behind: how many are in front of it. Each step back is a bit
+   smaller and higher, so its top edge peeks out. main.js deals to the same places. */
+.deck { --step: 20px; display: grid; width: min(460px, 100%); margin-top: calc(3 * var(--step)); }
+.deck .card {
+  grid-area: 1 / 1;
+  padding: var(--sb-space-lg);
+  border-color: var(--sb-border-strong);      /* so the edges in the pile show */
+  font-size: var(--sb-size-body);
+  box-shadow: 0 16px 40px rgb(57 25 20 / .28);
+  transform: translateY(calc(-1 * var(--behind, 0) * var(--step))) scale(calc(1 - .05 * var(--behind, 0)));
+  transform-origin: top;
+}
+.deck .card:nth-last-child(2) { --behind: 1; }
+.deck .card:nth-last-child(3) { --behind: 2; }
+.deck .card:nth-last-child(4) { --behind: 3; }
+.deck .top { align-items: baseline; }
+.deck strong { font-size: 22px; line-height: 1.3; }
+.deck .score { flex: none; }
+.deck .score b { color: var(--sb-text); font-size: 22px; font-weight: var(--sb-weight-section); }
+.deck .fit { margin-top: 12px; color: var(--sb-text); }
+.deck .know { margin-top: var(--sb-space-md); padding-top: var(--sb-space-md); color: var(--sb-text); font-weight: var(--sb-weight-strong); }
+.deck .fake-button { margin-top: var(--sb-space-md); margin-right: var(--sb-space-xs); padding: var(--sb-space-sm) var(--sb-space-md); }
+
+.moving .finder { height: 480vh; height: 480svh; }
+
+/* ---- 6. Outreach agent --------------------------------------------------------------------- */
+.outreach { --blend: var(--lp-blend-to-coffee); }
+.outreach .stage { background: var(--lp-coffee); }
+.email {
+  padding: var(--sb-space-lg) var(--sb-space-xl);
+  border-radius: var(--sb-radius-card);
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .4);
+}
+.to { padding-bottom: var(--sb-space-sm); }
+.to + .to { padding-bottom: var(--sb-space-md); border-bottom: 1px solid var(--lp-line); }
+.to > span { display: inline-block; min-width: 4.4em; color: var(--lp-ink-secondary); }
+.body { padding: var(--sb-space-md) 0 var(--sb-space-lg); }
+.body p + p { margin-top: 12px; }
+
+/* What isn't typed yet is there but see-through, so lines never jump, and screen readers
+   always get the whole email. The caret sits where the typing is. */
+.untyped { color: transparent; }
+.typing .typed::after { content: ""; position: absolute; width: 2px; height: 1.3em; margin: .1em 0 0 1px; background: var(--lp-ink); }
+
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sb-space-sm) var(--sb-space-md);
+  padding: var(--sb-space-md) 0 0;
+  border-top: 1px solid var(--lp-line);
+  list-style: none;
+  font-weight: var(--sb-weight-strong);
+}
+.checks li { display: flex; align-items: center; gap: 10px; transition: color .25s ease; }
+.checks svg {
+  flex: none;
+  width: 22px; height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--sb-bar);
+  fill: none;
+  stroke: var(--sb-parchment);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background-color .25s ease, scale .35s cubic-bezier(.3, 2.2, .6, 1);
+}
+.checks .waiting { color: var(--lp-ink-secondary); }
+.checks .waiting svg { background: var(--lp-line); stroke: transparent; scale: .7; }
+
+.moving .outreach { height: 480vh; height: 480svh; }
+
+/* ---- 7. The Brain -------------------------------------------------------------------------- */
+/* It starts in the brown the last chapter ends on, so it needs no blend. */
+.brain { --middle: 68% 50%; }
+.brain::before { content: none; }
+/* The glow fades out before the top and bottom edges, so it meets its neighbors without a line. */
+.brain .stage { background: linear-gradient(var(--sb-bg), transparent 25% 72%, var(--sb-bg)), radial-gradient(circle at var(--middle), var(--lp-glow), var(--sb-bg) max(56vh, 40vw)); overflow: clip; }
+.brain .split { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+.graph { aspect-ratio: 1; justify-self: center; width: min(100%, 86vh); }
+.brain h2 { font-size: clamp(40px, 5vw, 60px); }
+.graph:empty { display: none; }
+.graph canvas { display: block; width: 100%; height: 100%; }
+.warmths { display: flex; flex-wrap: wrap; gap: var(--sb-space-sm) 14px; margin-top: var(--sb-space-lg); padding: 0; list-style: none; }
+.warmths li { display: flex; align-items: center; gap: 6px; }
+.warmths li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--color); }
+.warmths .hot { --color: var(--sb-warmth-hot); }
+.warmths .warm { --color: var(--sb-warmth-warm); }
+.warmths .cooling { --color: var(--sb-warmth-cooling); }
+.warmths .cold { --color: var(--sb-warmth-cold); }
+.warmths .frozen { --color: var(--sb-warmth-frozen); }
+.moving .brain { height: 360vh; height: 360svh; }
+
+/* ---- 8. Quotes, once there are real ones ------------------------------------------------------ */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sb-space-xl); width: min(1040px, 100%); margin: 0 auto; padding: var(--lp-space-section) var(--sb-space-lg); }
+.quotes:empty { display: none; }
+.quotes figure, .quotes blockquote { margin: 0; }
+.quotes blockquote { font-size: var(--lp-size-lead); line-height: 1.4; }
+.quotes figcaption { margin-top: var(--sb-space-sm); color: var(--sb-text-secondary); }
+
+/* ---- 9. The end ------------------------------------------------------------------------------ */
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sb-space-xl);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--bar) + var(--sb-space-md));
+  background: var(--lp-morning);
+  text-align: center;
+  overflow: clip;
+}
+.closing-text { margin: auto 0; padding: 0 var(--sb-space-lg); }
+.closing h2 { max-width: 9em; margin: 0 auto; font-size: var(--lp-size-headline); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+.button.big { margin-top: var(--sb-space-xl); padding: 18px 40px; font-size: clamp(20px, 2vw, 24px); }
+.small-link { display: inline-block; padding: 10px var(--sb-space-md); color: var(--sb-text); text-underline-offset: 3px; }
+.closing .fine { margin-top: var(--sb-space-md); font-size: var(--sb-size-small); }
+.sticker.sun { flex: none; width: min(380px, 40vh, 70vw); rotate: none; filter: none; }
+.sun .edge { stroke-width: 3; }
+
+/* ---- Tablets and phones ---------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .warmths { gap: var(--sb-space-xs) 10px; font-size: min(var(--sb-size-small), 3.5vw); }
+}
+@media (max-width: 900px) {
+  .email { padding: var(--sb-space-lg) 20px; }
+  .checks { grid-template-columns: auto auto; justify-content: space-between; gap: 6px var(--sb-space-xs); font-size: min(13px, 3.3vw); }
+  .checks li { gap: 5px; white-space: nowrap; }
+  .checks svg { width: 17px; height: 17px; padding: 3px; }
+}
+
+/* ---- Phones ------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .extra { display: none; }        /* three columns instead of five */
+  .cup { width: 69px; height: 87px; }
+  .intro .sticker { width: 84px; top: -100px; }
+  .scene { flex-direction: column; gap: var(--sb-space-xl); }
+  .copy { text-align: center; }
+  .copy p + p { margin-top: var(--sb-space-sm); font-size: var(--sb-size-body); }
+  /* The phone runs off the bottom of the screen, so it can be bigger. */
+  .moving .scene { justify-content: flex-start; padding: max(9vh, var(--bar) + 20px) var(--sb-space-lg) 0; }
+  .phone { height: auto; width: 304px; padding-top: 40px; }
+  .moving .phone { scale: .9; }
+  .blurred .card:nth-child(n+3) { display: none; }
+  .warmth .split { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: var(--sb-space-xl); }
+  .finder .split { grid-template: auto auto / minmax(0, 1fr); align-content: center; gap: var(--sb-space-xl); }
+  .outreach .split { grid-template: auto auto / minmax(0, 1fr); align-content: center; gap: var(--sb-space-lg); }
+  .brain .split { grid-template: auto auto / minmax(0, 1fr); align-content: center; gap: var(--sb-space-md); }
+  .graph { width: min(100% + 32px, 56vh); margin: 0 -16px; }
+  .warmths { margin-top: var(--sb-space-md); }
+  .brain { --middle: 50% 68%; }
+  .email { padding: var(--sb-space-md) 20px; font-size: 15px; }
+  .to { padding-bottom: 2px; }
+  .to + .to { padding-bottom: 12px; }
+  .body { padding: 12px 0 var(--sb-space-md); }
+  .body p + p { margin-top: var(--sb-space-sm); }
+  .checks { padding-top: 12px; }
+  .deck { --step: 14px; }
+  .deck .card { padding: 20px; font-size: 15px; }
+  .deck strong, .deck .score b { font-size: 19px; }
+  .words p { margin-top: 12px; }
+  .people { --grow: 1; height: 100%; min-height: 300px; }
+  .person span { padding: 4px 10px; font-size: min(15px, 4.1vw); }
+  .columns::after {
+    background:
+      linear-gradient(var(--sb-bg), transparent 20%, transparent 80%, var(--sb-bg)),
+      radial-gradient(ellipse 120% 38% at 50% 52%, var(--sb-bg) 64%, transparent 100%),
+      rgb(30 20 17 / .4);
+  }
+}
+
+@media (max-width: 640px) and (min-height: 780px) { .people { --grow: 1.2; } }
+/* A short window: the hero's words have to fit above the Scroll label. */
+@media (max-height: 680px) {
+  .cup { width: 56px; height: 71px; }
+  .hero-text h1 { margin-top: var(--sb-space-sm); font-size: min(var(--lp-size-hero), 104px); }
+  .hero-text .lead { margin-top: var(--sb-space-sm); }
+  .hero-text .button { margin-top: var(--sb-space-lg); }
+  .hero-text .fine { margin-top: 12px; }
+}
+@media (max-height: 480px) {
+  .cup { display: none; }
+  .hero-text h1 { font-size: 64px; }
+  .hero-text .button { margin-top: var(--sb-space-md); padding-block: var(--sb-space-sm); }
+  .hero-text .fine { max-width: none; margin-top: var(--sb-space-sm); }
+  .scroll-hint { grid-auto-flow: column; align-items: center; gap: 6px; padding-block: var(--sb-space-sm); }
+}
+/* Very short screens: small phones, and phones held sideways. */
+@media (max-height: 600px) {
+  .deck { --step: 10px; }
+  .closing { gap: 12px; padding-top: calc(var(--bar) + 12px); }
+  .closing h2 { font-size: 38px; }
+  .sticker.sun { width: 32vh; }
+  .button.big { margin-top: var(--sb-space-md); padding: 12px var(--sb-space-xl); }
+  .closing .fine { margin-top: 12px; }
+  .deck .fit { display: none; }
+}
+@media (max-width: 640px) and (max-height: 600px) {
+  .finder .split { gap: var(--sb-space-md); }
+  .deck strong, .deck .score b { font-size: var(--sb-size-body); }
+  .deck .card { padding: var(--sb-space-md); font-size: var(--sb-size-small); }
+}
+@media (max-width: 640px) and (max-height: 740px) {
+  .outreach .split { gap: var(--sb-space-md); }
+  .outreach h2, .brain h2 { font-size: 32px; }
+  .brain .split { gap: 0; }
+  .graph { width: min(100% + 32px, 50vh); }
+  .outreach .words p, .brain .words p { margin-top: var(--sb-space-sm); font-size: var(--sb-size-body); }
+  .email { font-size: 13px; }
+  .body p + p { margin-top: 6px; }
+}
+@media (max-width: 640px) and (max-height: 600px) {
+  .skip-if-tiny { display: none; }
+  .email { padding: 12px; font-size: 12px; }
+  .outreach h2, .brain h2 { font-size: 28px; }
+}
+/* A phone held sideways. */
+@media (min-width: 641px) and (max-height: 480px) {
+  .email { padding: 12px var(--sb-space-md); font-size: 12px; }
+  .to { padding-bottom: 0; }
+  .to + .to { padding-bottom: 6px; }
+  .body { padding: 6px 0; }
+  .body p + p { margin-top: var(--sb-space-xs); }
+  .checks { gap: var(--sb-space-xs) var(--sb-space-sm); padding-top: 6px; }
+  .checks svg { width: 16px; height: 16px; padding: 3px; }
+  .people { --grow: .7; height: 88vh; }
+  .person span { padding: 2px 10px; font-size: var(--sb-size-small); }
+}
+
+/* ---- Room for the bar on short screens --------------------------------------------------- */
+@media (max-height: 700px) {
+  :root { --bar: 44px; }
+  .moving .split { padding-top: calc(var(--bar) + 10px); padding-bottom: 10px; }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  .outreach .skip-if-tiny { display: none; }
+  .scene { gap: 20px; }
+  .moving .warmth .split { padding-top: calc(var(--bar) + var(--sb-space-md)); gap: 20px; }
+  .warmth h2 { font-size: 34px; }
+}
+@media (max-width: 640px) and (max-height: 600px) {
+  .outreach .split { gap: 10px; }
+  .outreach h2 { font-size: 26px; }
+  .outreach .words p { margin-top: 2px; }
+  .email { padding: 8px 12px; line-height: 1.42; }
+  .body { padding: 8px 0; }
+  .body p + p { margin-top: 5px; }
+  .checks { gap: 4px; padding-top: 8px; }
+}
+@media (min-width: 641px) and (max-height: 480px) {
+  .words h2, .brain h2 { font-size: 38px; }
+  .closing h2 { max-width: none; }          /* one line */
+  .words p { margin-top: 12px; font-size: var(--sb-size-body); }
+  .warmths { margin-top: 12px; }
+  .people { height: calc(100vh - var(--bar) - 40px); }
+  .email { padding-block: 8px; line-height: 1.4; }
+  .graph { width: min(100%, 100vh - var(--bar) - 20px); }
+  .moving .scene { padding-inline: var(--sb-space-lg); }
+  .phone { margin-top: 160px; }           /* so "3 replies due" clears the bar */
+}
+
+/* ---- Motion --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .bar > div { transition: translate .25s ease, visibility .25s; }
+  .scroll-hint svg { animation: bounce 1.8s ease-in-out infinite; }
+  .cup .steam { opacity: 0; animation: steam 3s ease-in-out infinite; }
+  .cup .steam:nth-of-type(2) { animation-delay: -1s; }
+  .cup .steam:nth-of-type(3) { animation-delay: -2s; }
+}
+@keyframes bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
+@keyframes steam {
+  0% { opacity: 0; transform: translate(0, 2px); }
+  25% { opacity: .55; }
+  50% { transform: translate(.6px, -1px); }
+  75% { opacity: .3; transform: translate(-.4px, -2.6px); }
+  100% { opacity: 0; transform: translate(0, -4px); }
+}

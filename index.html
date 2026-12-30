@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brewed · Keep your network warm.</title>
+  <meta name="description" content="Brewed keeps your contacts, follow-ups and internship search in one place.">
+  <meta name="theme-color" content="#1e1411">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/landing.css">
+
+  <!-- Fixed versions. "integrity" makes the browser refuse a file that isn't the one we tested. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" crossorigin="anonymous"
+          integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" crossorigin="anonymous"
+          integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" crossorigin="anonymous"
+          integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D"></script>
+  <script defer src="js/brain.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+<main id="top">
+
+  <!-- The bar that stays on top once the hero is gone. main.js shows and hides it. -->
+  <header class="bar"><div>
+    <a class="logo" href="#top">
+      <svg viewBox="0 -1 23 29" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 11.5c-1.3-1.4 1.3-2.6 0-4M13 11.5c-1.3-1.4 1.3-2.6 0-4M3 15h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 17h1.5a3 3 0 0 1 0 6H17"/>
+      </svg>
+      Brewed</a>
+    <a class="button" href="https://getbrewed.streamlit.app/?demo=1">Try the demo</a>
+  </div></header>
+
+  <!-- 1. Hero. Everyone and every company here is made up. The columns are decoration, so
+       screen readers skip them. data-depth: how far a column moves as you scroll (% of its
+       height). --time: seconds for one full drift; bigger is slower. -->
+  <div class="hero-scroll">
+  <section class="hero">
+    <div class="columns gray" aria-hidden="true">
+
+      <div class="column extra" data-depth="4" style="--time: 95s"><div class="track">
+        <div class="card"><p class="top"><span>Brewed</span><span>6:20 AM</span></p><strong>3 replies due</strong><p>1 event at 3pm · 2 to reconnect</p></div>
+        <div class="card"><strong>Maya R.</strong><p>Analyst at Harborline Capital</p><p class="dot cold">cold</p><span class="fake-button">Draft message</span></div>
+        <div class="card"><p class="day"><b>14</b><span><strong>Coffee with Theo</strong>10:30 AM</span></p></div>
+        <div class="card"><p>To: Priya N.</p><strong>Your work on patient data</strong><p class="rule">Hi Priya, your talk on cleaning messy health records stuck with me.</p></div>
+        <div class="card"><strong>Send Jonah a thank-you</strong><p>Due today</p><span class="fake-button">Done</span></div>
+        <div class="card"><strong>Operations Intern</strong><p>Evergreen Grid</p><p class="rule">You know 1 person here</p></div>
+        <div class="card"><strong>Ana V.</strong><p>Recruiter at Pinecrest Bank</p><p class="dot warm">warm</p></div>
+      </div></div>
+
+      <div class="column down" data-depth="9" style="--time: 80s"><div class="track">
+        <div class="card"><strong>Data Analyst Intern</strong><p>Northwind Analytics</p><p class="rule">You know 2 people here</p><span class="fake-button">Reach out first</span></div>
+        <div class="card"><strong>Lena K.</strong><p>Product at Nimbus AI</p><p class="dot warm">warm</p></div>
+        <div class="card"><p class="top"><span>Brewed</span><span>6:20 AM</span></p><strong>1 new internship match</strong><p>1 application update</p></div>
+        <div class="card"><p class="day"><b>20</b><span><strong>Interview prep</strong>Harborline Capital</span></p></div>
+        <div class="card"><p>To: Omar D.</p><strong>A question about your team</strong><p class="rule">Hi Omar, how did you pick which routes to redesign first?</p></div>
+        <div class="card"><strong>Reply to Ana</strong><p>Due today</p><span class="fake-button">Done</span></div>
+        <div class="card"><strong>Jonah S.</strong><p>Engineer at Wavecrest Robotics</p><p class="dot frozen">frozen</p></div>
+      </div></div>
+
+      <div class="column" data-depth="6" style="--time: 110s"><div class="track">
+        <div class="card"><strong>Theo B.</strong><p>Consultant at Bramblewood Group</p><p class="dot cooling">cooling</p></div>
+        <div class="card"><p class="day"><b>9</b><span><strong>Application due</strong>Bluefin Health</span></p></div>
+        <div class="card"><strong>Strategy Intern</strong><p>Starling Payments</p><p class="rule">You know 1 person here</p></div>
+        <div class="card"><strong>Reply to Lena</strong><p>Due tomorrow</p><span class="fake-button">Done</span></div>
+        <div class="card"><p class="top"><span>Brewed</span><span>6:20 AM</span></p><strong>2 replies due</strong><p>1 event tomorrow</p></div>
+        <div class="card"><p>To: Ana V.</p><strong>Thanks for the fair</strong><p class="rule">Hi Ana, your tip about the case workshop helped.</p></div>
+        <div class="card"><strong>Maya R.</strong><p>Analyst at Harborline Capital</p><p class="dot cold">cold</p><span class="fake-button">Draft message</span></div>
+      </div></div>
+
+      <div class="column down" data-depth="11" style="--time: 88s"><div class="track">
+        <div class="card"><p>To: Maya R.</p><strong>How you got into valuation</strong><p class="rule">Hi Maya, what surprised you most in your first year?</p></div>
+        <div class="card"><strong>Product Analyst Intern</strong><p>Nimbus AI</p><p class="rule">You know 3 people here</p><span class="fake-button">Reach out first</span></div>
+        <div class="card"><strong>Omar D.</strong><p>Operations at Kestrel Logistics</p><p class="dot cold">cold</p><span class="fake-button">Draft message</span></div>
+        <div class="card"><p class="day"><b>27</b><span><strong>Career fair</strong>1:00 PM</span></p></div>
+        <div class="card"><strong>Follow up with Priya</strong><p>Due Friday</p></div>
+        <div class="card"><p class="top"><span>Brewed</span><span>6:20 AM</span></p><strong>1 application update</strong><p>1 event at 1pm</p></div>
+        <div class="card"><strong>Research Intern</strong><p>Beacon Hill Data</p><p class="rule">You know 2 people here</p></div>
+      </div></div>
+
+      <div class="column extra" data-depth="5" style="--time: 100s"><div class="track">
+        <div class="card"><p class="day"><b>3</b><span><strong>Call with Jonah</strong>4:15 PM</span></p></div>
+        <div class="card"><p class="top"><span>Brewed</span><span>6:20 AM</span></p><strong>2 to reconnect</strong><p>1 event at 10:30am</p></div>
+        <div class="card"><strong>Priya N.</strong><p>Data lead at Bluefin Health</p><p class="dot hot">hot</p></div>
+        <div class="card"><strong>Marketing Intern</strong><p>Marigold Brands</p><p class="rule">You know 1 person here</p><span class="fake-button">Reach out first</span></div>
+        <div class="card"><p>To: Theo B.</p><strong>Thanks for Tuesday</strong><p class="rule">Hi Theo, I tried the case framework you showed me.</p></div>
+        <div class="card"><strong>Lena K.</strong><p>Product at Nimbus AI</p><p class="dot cooling">cooling</p></div>
+        <div class="card"><strong>Prepare for Harborline</strong><p>Due Thursday</p><span class="fake-button">Done</span></div>
+      </div></div>
+
+    </div>
+
+    <nav class="corner" aria-label="Skip the tour">
+      <a href="https://getbrewed.streamlit.app/?demo=1">Try the demo</a>
+      <a href="https://getbrewed.streamlit.app">Sign in</a>
+    </nav>
+
+    <div class="hero-text">
+      <svg class="cup" viewBox="0 -1 23 29" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="steam" d="M7 12c-1.3-1.4 1.3-2.6 0-4s1.3-2.6 0-4"/>
+        <path class="steam" d="M11 12c-1.3-1.4 1.3-2.6 0-4s1.3-2.6 0-4"/>
+        <path class="steam" d="M15 12c-1.3-1.4 1.3-2.6 0-4s1.3-2.6 0-4"/>
+        <g stroke-width="1.25"><path d="M3 15h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M17 17h1.5a3 3 0 0 1 0 6H17"/></g>
+      </svg>
+      <h1>Brewed</h1>
+      <p class="lead">Keep your network warm.</p>
+      <a class="button" href="#briefing">See how it works</a>
+      <p class="fine">Early version: sign in with Google to explore a demo with made-up data.</p>
+    </div>
+
+    <a class="scroll-hint" href="#intro">Scroll
+      <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
+  </section>
+  </div>
+
+  <!-- 2. Intro. Its headline starts right at the top, because that's what peeks in under the hero.
+       The sticker is the same cup, filled in, with a face and a white cut-out edge. -->
+  <section class="intro" id="intro">
+    <div class="intro-text">
+      <svg class="sticker" viewBox="-1 0 26 31" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <g id="cup-steam"><path d="M7 11.5c-1.3-1.4 1.3-2.6 0-4"/><path d="M13 11.5c-1.3-1.4 1.3-2.6 0-4"/></g>
+          <g id="cup-body"><path d="M17 17h1.5a3 3 0 0 1 0 6H17"/><path d="M3 15h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/></g>
+        </defs>
+        <g class="edge"><use href="#cup-steam"/><use href="#cup-body"/></g>
+        <g class="ink"><use href="#cup-steam"/><use href="#cup-body"/></g>
+        <g class="face"><path d="M7.6 19v.5M12.4 19v.5"/><path d="M8.6 22q1.4 1.3 2.8 0"/></g>
+      </svg>
+      <h2><span>You meet great people.</span> <span>Then life gets busy.</span></h2>
+      <p>Brewed is one home for your contacts, follow&#8209;ups and internship search.</p>
+      <p>Each morning, it tells you who to get back to.</p>
+    </div>
+  </section>
+
+  <!-- 3. The morning briefing. With motion on, .stage stays put while you scroll through the
+       tall .chapter, and main.js plays the scene: title, phone, notification, highlight. -->
+  <section class="chapter briefing" id="briefing">
+    <div class="stage">
+      <div class="blurred" aria-hidden="true">
+        <div class="card"><strong>Reply to Lena</strong><p>Due today</p><span class="fake-button">Done</span></div>
+        <div class="card"><p class="day"><b>12</b><span><strong>Call with Jonah</strong>3:00 PM</span></p></div>
+        <div class="card"><strong>Omar D.</strong><p>Operations at Kestrel Logistics</p><p class="dot cold">cold</p></div>
+        <div class="card"><strong>Reply to Ana</strong><p>Due today</p><span class="fake-button">Done</span></div>
+      </div>
+
+      <h2 class="giant">The morning briefing</h2>
+
+      <div class="scene">
+        <div class="copy">
+          <p class="lead">At 6:20am, one message with what needs you today.</p>
+          <p>Your lock screen shows counts and times, never names.</p>
+        </div>
+        <div class="phone">
+          <p class="lock-date">Thursday, February 12</p>
+          <p class="lock-time">6:20</p>
+          <div class="card notification">
+            <p class="top"><span>Brewed · Thu 2/12</span><span>now</span></p>
+            <strong><span class="spot">3 replies due<i class="highlight"></i></span></strong>
+            <p>1 event at 3pm · 2 to reconnect</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Know who's going cold. Everyone here is made up. The page is written in its finished
+       state: people warmed up, Sam still cold. With motion on, main.js first puts them all
+       back to cold (.waiting), then warms them one by one as you scroll.
+       --x and --y: where a dot sits, in % of the cluster. --s: its size. -->
+  <section class="chapter warmth">
+    <div class="stage split">
+      <div class="words">
+        <h2>Know who's going cold</h2>
+        <p>Brewed keeps a warmth score for everyone you know, so nobody slips away.</p>
+      </div>
+      <div class="people">
+        <p class="person hot" style="--x:13; --y:11"><i></i>
+          <span class="quiet">Maya, 94 days quiet</span><span class="now">Maya, coffee on Thursday</span></p>
+        <p class="person hot left" style="--x:86; --y:36"><i></i>
+          <span class="quiet">Jordan, 61 days quiet</span><span class="now">Jordan, replied this morning</span></p>
+        <p class="person hot" style="--x:20; --y:63"><i></i>
+          <span class="quiet">Priya, 120 days quiet</span><span class="now">Priya, call booked</span></p>
+        <p class="person cold left next" style="--x:80; --y:89"><i></i>
+          <span class="now">Sam, 47 days quiet. <b>Say hi?</b></span></p>
+        <i class="hot" style="--x:32; --y:44; --s:18"></i><i class="warm" style="--x:56; --y:97; --s:18"></i><i class="hot" style="--x:35; --y:98; --s:14"></i>
+        <i class="hot" style="--x:65; --y:97; --s:12"></i><i class="warm" style="--x:82; --y:48; --s:12"></i><i class="hot" style="--x:26; --y:26; --s:14"></i>
+        <i class="warm" style="--x:53; --y:20; --s:18"></i><i class="hot" style="--x:28; --y:52; --s:14"></i><i class="hot" style="--x:14; --y:80; --s:26"></i>
+        <i class="warm" style="--x:73; --y:54; --s:18"></i><i class="hot" style="--x:60; --y:54; --s:18"></i><i class="warm" style="--x:26; --y:98; --s:12"></i>
+        <i class="hot" style="--x:96; --y:36; --s:12"></i><i class="hot" style="--x:86; --y:21; --s:22"></i><i class="warm" style="--x:78; --y:79; --s:12"></i>
+        <i class="hot" style="--x:63; --y:21; --s:14"></i><i class="warm" style="--x:36; --y:74; --s:14"></i><i class="hot" style="--x:89; --y:75; --s:18"></i>
+        <i class="hot" style="--x:63; --y:27; --s:14"></i><i class="warm" style="--x:90; --y:48; --s:12"></i><i class="hot" style="--x:78; --y:22; --s:14"></i>
+        <i class="warm" style="--x:27; --y:79; --s:12"></i><i class="hot" style="--x:61; --y:81; --s:14"></i><i class="hot" style="--x:52; --y:74; --s:12"></i>
+        <i class="warm" style="--x:7; --y:62; --s:14"></i><i class="hot" style="--x:76; --y:47; --s:18"></i><i class="warm" style="--x:19; --y:48; --s:22"></i>
+        <i class="hot" style="--x:34; --y:3; --s:12"></i><i class="hot" style="--x:90; --y:82; --s:18"></i><i class="warm" style="--x:54; --y:49; --s:22"></i>
+        <i class="hot" style="--x:63; --y:44; --s:14"></i><i class="warm" style="--x:11; --y:25; --s:14"></i><i class="hot" style="--x:77; --y:73; --s:18"></i>
+        <i class="hot" style="--x:4; --y:24; --s:12"></i><i class="warm" style="--x:84; --y:55; --s:14"></i><i class="hot" style="--x:44; --y:22; --s:14"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Internship finder. Made-up listings, stacked like a deck: the last one is on top. With
+       motion on, main.js deals them one by one, then drops the highlight on the last. -->
+  <section class="chapter finder">
+    <div class="stage split">
+      <div class="words">
+        <h2>Internships that fit you</h2>
+        <p>Ranked for your skills and year, with the people you already know at each company.</p>
+      </div>
+      <div class="deck">
+        <div class="card">
+          <p class="top"><strong>Marketing Intern</strong><span class="score">Score <b>78</b></span></p>
+          <p>Marigold Brands · Austin, TX · apply&nbsp;by&nbsp;Fri&nbsp;3/6</p>
+          <p class="fit">Fits your marketing classes. Asks for some design work.</p>
+          <p class="rule know">You know 1 person here</p>
+          <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
+        </div>
+        <div class="card">
+          <p class="top"><strong>Operations Intern</strong><span class="score">Score <b>83</b></span></p>
+          <p>Evergreen Grid · Denver, CO · apply&nbsp;by&nbsp;Mon&nbsp;3/2</p>
+          <p class="fit">Fits your Excel skills and your summer dates.</p>
+          <p class="rule know">You know 1 person here</p>
+          <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
+        </div>
+        <div class="card">
+          <p class="top"><strong>Strategy Intern</strong><span class="score">Score <b>87</b></span></p>
+          <p>Starling Payments · Remote · apply&nbsp;by&nbsp;Fri&nbsp;2/27</p>
+          <p class="fit">Fits your case club work. Open to sophomores.</p>
+          <p class="rule know">You know 1 person here</p>
+          <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
+        </div>
+        <div class="card">
+          <p class="top"><strong>Data Analyst Intern</strong><span class="score">Score <b>94</b></span></p>
+          <p>Northwind Analytics · Boston, MA · apply&nbsp;by&nbsp;Fri&nbsp;2/20</p>
+          <p class="fit">Fits your data classes and your SQL. Open to sophomores.</p>
+          <p class="rule know"><span class="spot">You know 2 people here<i class="highlight"></i></span></p>
+          <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Outreach agent. A made-up person at the company chapter 5 ends on. The email really
+       passes Brewed's checks: tests/test_landing.py runs them on it. With motion on, main.js
+       types it out as you scroll, then ticks the checks one by one. -->
+  <section class="chapter outreach">
+    <div class="stage split">
+      <div class="words">
+        <h2>Say hi without the blank page</h2>
+        <p><span class="skip-if-tiny">Brewed drafts a short email from what you know about them, then checks it.</span> You review it, you send it.</p>
+      </div>
+      <div class="email">
+        <p class="to"><span>To</span> Nadia, Northwind Analytics</p>
+        <p class="to"><span>Subject</span> <strong class="type">Your talk on forecasting</strong></p>
+        <div class="body">
+          <p class="type">Hi Nadia,</p>
+          <p class="type">Your talk on forecasting store demand stuck with me, especially the part about snow days. How did you decide what the model should ignore?</p>
+          <p class="type">I'm a sophomore studying data, and I'm building a small demand model for our campus café.</p>
+          <p class="type">Would you have 15 minutes for a quick call next week?</p>
+          <p><span class="type">Thanks,</span><br><span class="type">Alex</span></p>
+        </div>
+        <ul class="checks">
+          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Leads with them</li>
+          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Specific detail</li>
+          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>No made-up numbers</li>
+          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>A clear ask</li>
+          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>No buzzwords</li>
+          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Short: 55 words</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. The Brain. js/brain.js draws the network inside .graph, which stays hidden while it's
+       empty. With motion on, main.js adds people to it as you scroll. -->
+  <section class="chapter brain">
+    <div class="stage split">
+      <div class="words">
+        <h2>Everyone you know, in one picture</h2>
+        <p><span class="skip-if-tiny">The Brain maps your people and where they work.</span> Every new contact adds a dot, and its color shows how warm you are.</p>
+        <ul class="warmths">
+          <li class="hot">Hot</li>
+          <li class="warm">Warm</li>
+          <li class="cooling">Cooling</li>
+          <li class="cold">Cold</li>
+          <li class="frozen">Frozen</li>
+        </ul>
+      </div>
+      <div class="graph" role="img" aria-label="A slowly turning network of dots, joined by lines: people you know and the companies they work at."></div>
+    </div>
+  </section>
+
+  <!-- 8. What testers say. Hidden while it's empty. Only put real quotes here, with the
+       person's OK. Each one looks like this:
+       <figure><blockquote>What they said.</blockquote><figcaption>First name, school</figcaption></figure> -->
+  <section class="quotes"></section>
+
+  <!-- 9. The end: morning again, with the cup coming up like the sun. It's the intro's cup
+       (the shapes come from there), cut off at the bottom of the page. -->
+  <section class="closing">
+    <div class="closing-text">
+      <h2>Wake up knowing who to text.</h2>
+      <a class="button big" href="https://getbrewed.streamlit.app/?demo=1">Try the demo</a>
+      <p class="fine">Early version: sign in with Google to explore made-up data.</p>
+      <a class="small-link" href="https://getbrewed.streamlit.app">Sign in</a>
+    </div>
+    <svg class="sticker sun" viewBox="-1 3 26 22" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="edge"><use href="#cup-steam"/><use href="#cup-body"/></g>
+      <g class="ink"><use href="#cup-steam"/><use href="#cup-body"/></g>
+      <g class="face"><path d="M7.6 19v.5M12.4 19v.5"/><path d="M8.6 22q1.4 1.3 2.8 0"/></g>
+    </svg>
+  </section>
+
+</main>
+</body>
+</html>
