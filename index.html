@@ -6,7 +6,21 @@
   <title>Brewed · Keep your network warm.</title>
   <meta name="description" content="Brewed keeps your contacts, follow-ups and internship search in one place.">
   <meta name="theme-color" content="#1e1411">
+  <link rel="icon" href="favicon.png" sizes="96x96">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- The picture and words people see when someone shares the link. These need full addresses. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brewed">
+  <meta property="og:title" content="Brewed · Keep your network warm.">
+  <meta property="og:description" content="Your contacts, follow-ups and internship search in one place.">
+  <meta property="og:url" content="https://isaiahbomfim.github.io/brewed/">
+  <meta property="og:image" content="https://isaiahbomfim.github.io/brewed/link-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Brewed logo, a coffee mug that is also a speech bubble">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap">
@@ -30,10 +44,18 @@
   <!-- The bar that stays on top once the hero is gone. main.js shows and hides it. -->
   <header class="bar"><div>
     <a class="logo" href="#top">
-      <svg viewBox="0 -1 23 29" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 11.5c-1.3-1.4 1.3-2.6 0-4M13 11.5c-1.3-1.4 1.3-2.6 0-4M3 15h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 17h1.5a3 3 0 0 1 0 6H17"/>
-      </svg>
-      Brewed</a>
+      <!-- The logo's shapes, from logo.py. The rest of the page reuses them by name. -->
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <g id="mug">
+            <path class="mark-solid" d="M4 33A9 9 0 0 1 13 24L37 24A9 9 0 0 1 46 33L46 45A9 9 0 0 1 37 54L27.5 54A1.5 1.5 0 0 0 26.6 54.3L18.2 60.6A2 2 0 0 1 15 59L15 54L13 54A9 9 0 0 1 4 45Z"/>
+            <path class="mark-line" d="M41 31h8a8 8 0 0 1 0 16h-8"/>
+          </g>
+          <path id="steam-1" class="mark-line" d="M15 17C15 11.5 20 11.5 20 6"/>
+          <path id="steam-2" class="mark-line" d="M30 17C30 11.5 35 11.5 35 6"/>
+        </defs>
+        <use href="#mug"/><use href="#steam-1"/><use href="#steam-2"/>
+      </svg>Brewed</a>
     <a class="button" href="https://getbrewed.streamlit.app/?demo=1">Try the demo</a>
   </div></header>
 
@@ -102,11 +124,8 @@
     </nav>
 
     <div class="hero-text">
-      <svg class="cup" viewBox="0 -1 23 29" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path class="steam" d="M7 12c-1.3-1.4 1.3-2.6 0-4s1.3-2.6 0-4"/>
-        <path class="steam" d="M11 12c-1.3-1.4 1.3-2.6 0-4s1.3-2.6 0-4"/>
-        <path class="steam" d="M15 12c-1.3-1.4 1.3-2.6 0-4s1.3-2.6 0-4"/>
-        <g stroke-width="1.25"><path d="M3 15h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M17 17h1.5a3 3 0 0 1 0 6H17"/></g>
+      <svg class="mark cup" viewBox="0 0 64 64" aria-hidden="true">
+        <use href="#mug"/><use class="steam" href="#steam-1"/><use class="steam" href="#steam-2"/>
       </svg>
       <h1>Brewed</h1>
       <p class="lead">Keep your network warm.</p>
@@ -120,17 +139,14 @@
   </div>
 
   <!-- 2. Intro. Its headline starts right at the top, because that's what peeks in under the hero.
-       The sticker is the same cup, filled in, with a face and a white cut-out edge. -->
+       The sticker is the logo with a face and a white cut-out edge. -->
   <section class="intro" id="intro">
     <div class="intro-text">
-      <svg class="sticker" viewBox="-1 0 26 31" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <defs>
-          <g id="cup-steam"><path d="M7 11.5c-1.3-1.4 1.3-2.6 0-4"/><path d="M13 11.5c-1.3-1.4 1.3-2.6 0-4"/></g>
-          <g id="cup-body"><path d="M17 17h1.5a3 3 0 0 1 0 6H17"/><path d="M3 15h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/></g>
-        </defs>
-        <g class="edge"><use href="#cup-steam"/><use href="#cup-body"/></g>
-        <g class="ink"><use href="#cup-steam"/><use href="#cup-body"/></g>
-        <g class="face"><path d="M7.6 19v.5M12.4 19v.5"/><path d="M8.6 22q1.4 1.3 2.8 0"/></g>
+      <svg class="mark sticker" viewBox="-7 -6 78 77" aria-hidden="true">
+        <g class="edge"><use href="#steam-1"/><use href="#steam-2"/><use href="#mug"/></g>
+        <g class="ink"><use class="thin" href="#steam-1"/><use class="thin" href="#steam-2"/><use href="#mug"/></g>
+        <g class="fill"><use href="#mug"/></g>
+        <path class="face" d="M18.5 35v1.5M31.5 35v1.5M21 42.5q4 3.6 8 0"/>
       </svg>
       <h2><span>You meet great people.</span> <span>Then life gets busy.</span></h2>
       <p>Brewed is one home for your contacts, follow&#8209;ups and internship search.</p>
@@ -300,8 +316,8 @@
        <figure><blockquote>What they said.</blockquote><figcaption>First name, school</figcaption></figure> -->
   <section class="quotes"></section>
 
-  <!-- 9. The end: morning again, with the cup coming up like the sun. It's the intro's cup
-       (the shapes come from there), cut off at the bottom of the page. -->
+  <!-- 9. The end: morning again, with the mug coming up like the sun. It's the intro's
+       sticker, cut off at the bottom of the page. -->
   <section class="closing">
     <div class="closing-text">
       <h2>Wake up knowing who to text.</h2>
@@ -309,10 +325,11 @@
       <p class="fine">Early version: sign in with Google to explore made-up data.</p>
       <a class="small-link" href="https://getbrewed.streamlit.app">Sign in</a>
     </div>
-    <svg class="sticker sun" viewBox="-1 3 26 22" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <g class="edge"><use href="#cup-steam"/><use href="#cup-body"/></g>
-      <g class="ink"><use href="#cup-steam"/><use href="#cup-body"/></g>
-      <g class="face"><path d="M7.6 19v.5M12.4 19v.5"/><path d="M8.6 22q1.4 1.3 2.8 0"/></g>
+    <svg class="mark sticker sun" viewBox="-7 -6 78 57" aria-hidden="true">
+      <g class="edge"><use href="#steam-1"/><use href="#steam-2"/><use href="#mug"/></g>
+      <g class="ink"><use class="thin" href="#steam-1"/><use class="thin" href="#steam-2"/><use href="#mug"/></g>
+      <g class="fill"><use href="#mug"/></g>
+      <path class="face" d="M18.5 35v1.5M31.5 35v1.5M21 42.5q4 3.6 8 0"/>
     </svg>
   </section>
 

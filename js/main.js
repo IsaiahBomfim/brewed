@@ -246,7 +246,7 @@ function brain() {
   ScrollTrigger.create({ trigger: ".brain", start: "top top", end: "bottom bottom", onUpdate: update, onRefresh: update });
 }
 
-// 8. The words ride in high, close behind the network, and the cup rises like the sun. Both are
+// 8. The words ride in high, close behind the network, and the mug rises like the sun. Both are
 //    in place exactly when the page ends.
 function closing() {
   const scrollTrigger = { trigger: ".closing", start: "top bottom", end: "bottom bottom", scrub: true, invalidateOnRefresh: true };

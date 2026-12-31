@@ -106,13 +106,17 @@ strong { font-weight: var(--sb-weight-strong); }
 .bar.shown > div { visibility: visible; translate: 0 0; }
 #intro, #briefing { scroll-margin-top: var(--bar); }     /* links stop below the bar */
 [tabindex="-1"]:focus { outline: none; }
-.logo { display: flex; align-items: center; gap: var(--sb-space-sm); color: var(--sb-bar-text); font: var(--sb-weight-title) 20px/var(--bar) var(--sb-font-title); text-decoration: none; }
-.logo svg { width: 22px; height: 28px; margin-top: -4px; stroke: var(--sb-parchment); stroke-width: 1.5; }
+.logo { color: var(--sb-bar-text); font: var(--sb-weight-title) 20px/var(--bar) var(--sb-font-title); text-decoration: none; }
+/* The mug's body is as tall as the B and stands on the same line (the numbers are in logo.py). */
+.logo svg { width: 1.408em; height: 1.408em; margin: -1em .16em -.22em -.088em; color: var(--sb-parchment); }
 .bar .button { padding: 6px 14px; font-size: var(--sb-size-small); }
 
-/* The cup, the same drawing as the app's. Only the steam moves. */
-.cup { display: block; width: 92px; height: 116px; stroke: var(--sb-accent); }
-.cup .steam { opacity: .5; stroke-width: 1.1; }
+/* The logo. --outline draws it that much thicker all around, which makes the sticker's edges.
+   In the hero, only the steam moves. */
+.mark { --outline: 0px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.mark-solid { fill: currentColor; stroke-width: calc(2 * var(--outline)); }
+.mark-line { stroke-width: calc(6px + 2 * var(--outline)); }
+.cup { display: block; width: 116px; height: 116px; color: var(--sb-accent); }
 
 /* ---- Pieces of Brewed's screen --------------------------------------------------- */
 /* Made-up data. The hero shows them in gray (.gray); the chapters show them in color. */
@@ -263,11 +267,12 @@ strong { font-weight: var(--sb-weight-strong); }
 
 /* The sticker sits on the sheet's top edge, so it peeks in too. */
 .intro .sticker { position: absolute; right: 0; top: -132px; }
-.sticker { display: block; width: 120px; rotate: 8deg; filter: drop-shadow(0 6px 10px rgb(28 26 24 / .18)); }
-.sticker .edge { stroke: var(--lp-paper); stroke-width: 4.6; }
-.sticker .ink { stroke: var(--lp-ink); stroke-width: 1.2; }
-.sticker .ink use:last-child { fill: var(--sb-accent); }
-.sticker .face { stroke: var(--lp-ink); stroke-width: 1.2; }
+.sticker { display: block; width: 148px; rotate: 8deg; filter: drop-shadow(0 6px 10px rgb(28 26 24 / .18)); }
+.sticker .edge { --outline: 6px; color: var(--lp-paper); }
+.sticker .ink { --outline: 2.5px; color: var(--lp-ink); }
+.sticker .thin { --outline: -.5px; }      /* plain dark steam: outlined, it looks like ears */
+.sticker .fill { color: var(--sb-accent); }
+.sticker .face { stroke: var(--lp-ink); stroke-width: 3; }
 
 /* ---- 3. The morning briefing ---------------------------------------------------------- */
 .briefing { --blend: var(--lp-blend-to-sunrise); color: var(--lp-cream); }
@@ -545,7 +550,7 @@ strong { font-weight: var(--sb-weight-strong); }
 .small-link { display: inline-block; padding: 10px var(--sb-space-md); color: var(--sb-text); text-underline-offset: 3px; }
 .closing .fine { margin-top: var(--sb-space-md); font-size: var(--sb-size-small); }
 .sticker.sun { flex: none; width: min(380px, 40vh, 70vw); rotate: none; filter: none; }
-.sun .edge { stroke-width: 3; }
+.sticker.sun .edge { --outline: 5px; }
 
 /* ---- Tablets and phones ---------------------------------------------------------------- */
 @media (max-width: 1100px) {
@@ -561,8 +566,8 @@ strong { font-weight: var(--sb-weight-strong); }
 /* ---- Phones ------------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .extra { display: none; }        /* three columns instead of five */
-  .cup { width: 69px; height: 87px; }
-  .intro .sticker { width: 84px; top: -100px; }
+  .cup { width: 88px; height: 88px; }
+  .intro .sticker { width: 106px; top: -94px; }
   .scene { flex-direction: column; gap: var(--sb-space-xl); }
   .copy { text-align: center; }
   .copy p + p { margin-top: var(--sb-space-sm); font-size: var(--sb-size-body); }
@@ -601,7 +606,7 @@ strong { font-weight: var(--sb-weight-strong); }
 @media (max-width: 640px) and (min-height: 780px) { .people { --grow: 1.2; } }
 /* A short window: the hero's words have to fit above the Scroll label. */
 @media (max-height: 680px) {
-  .cup { width: 56px; height: 71px; }
+  .cup { width: 72px; height: 72px; }
   .hero-text h1 { margin-top: var(--sb-space-sm); font-size: min(var(--lp-size-hero), 104px); }
   .hero-text .lead { margin-top: var(--sb-space-sm); }
   .hero-text .button { margin-top: var(--sb-space-lg); }
@@ -616,6 +621,7 @@ strong { font-weight: var(--sb-weight-strong); }
 }
 /* Very short screens: small phones, and phones held sideways. */
 @media (max-height: 600px) {
+  .intro .sticker { width: 80px; top: -70px; }
   .deck { --step: 10px; }
   .closing { gap: 12px; padding-top: calc(var(--bar) + 12px); }
   .closing h2 { font-size: 38px; }
@@ -692,15 +698,11 @@ strong { font-weight: var(--sb-weight-strong); }
 @media (prefers-reduced-motion: no-preference) {
   .bar > div { transition: translate .25s ease, visibility .25s; }
   .scroll-hint svg { animation: bounce 1.8s ease-in-out infinite; }
-  .cup .steam { opacity: 0; animation: steam 3s ease-in-out infinite; }
-  .cup .steam:nth-of-type(2) { animation-delay: -1s; }
-  .cup .steam:nth-of-type(3) { animation-delay: -2s; }
+  .cup .steam { animation: steam 3.6s ease-in-out infinite; }
+  .cup .steam:last-child { animation-delay: -1.8s; }
 }
 @keyframes bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
-@keyframes steam {
-  0% { opacity: 0; transform: translate(0, 2px); }
-  25% { opacity: .55; }
-  50% { transform: translate(.6px, -1px); }
-  75% { opacity: .3; transform: translate(-.4px, -2.6px); }
-  100% { opacity: 0; transform: translate(0, -4px); }
+@keyframes steam {        /* the same as the app's (logo.py) */
+  0%, 100% { opacity: .35; transform: translateY(1.5px); }
+  50% { opacity: 1; transform: translateY(-1.5px); }
 }
