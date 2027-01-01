@@ -53,6 +53,12 @@
           </g>
           <path id="steam-1" class="mark-line" d="M15 17C15 11.5 20 11.5 20 6"/>
           <path id="steam-2" class="mark-line" d="M30 17C30 11.5 35 11.5 35 6"/>
+          <!-- One icon for each kind of thing. Its color is in landing.css (.chip), and a word is always next to it. -->
+          <path id="reply" d="M10 14L5 9l5-5M5 9h8a6 6 0 0 1 6 6v4"/>
+          <path id="event" d="M6 6h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM8 3.5v4M16 3.5v4M4 11h16"/>
+          <path id="internship" d="M5 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>
+          <path id="draft" d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM4 7.5l6.8 5.2a2 2 0 0 0 2.4 0L20 7.5"/>
+          <path id="contact" d="M12 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5zM5 20a7 7 0 0 1 14 0"/>
         </defs>
         <use href="#mug"/><use href="#steam-1"/><use href="#steam-2"/>
       </svg>Brewed</a>
@@ -155,7 +161,9 @@
   </section>
 
   <!-- 3. The morning briefing. With motion on, .stage stays put while you scroll through the
-       tall .chapter, and main.js plays the scene: title, phone, notification, highlight. -->
+       tall .chapter, and main.js plays the scene: title, phone, notification, highlight, and
+       then the same phone opens the app. .today is the real app, in demo mode. Without motion
+       the two phones sit next to each other. -->
   <section class="chapter briefing" id="briefing">
     <div class="stage">
       <div class="blurred" aria-hidden="true">
@@ -169,17 +177,30 @@
 
       <div class="scene">
         <div class="copy">
+          <svg class="mark sketch" viewBox="0 0 64 64" aria-hidden="true">
+            <path pathLength="1" d="M15 14h34a9 9 0 0 1 9 9v26a9 9 0 0 1-9 9H15a9 9 0 0 1-9-9V23a9 9 0 0 1 9-9z"/><path pathLength="1" d="M21 6v15"/><path pathLength="1" d="M43 6v15"/><path pathLength="1" d="M22 40l7 7 13-13"/>
+          </svg>
           <p class="lead">At 6:20am, one message with what needs you today.</p>
-          <p>Your lock screen shows counts and times, never names.</p>
+          <div class="swap">
+            <p>Your lock screen shows counts and times, never names.</p>
+            <p>Open it, and Today has the names and a reply to start from.</p>
+          </div>
         </div>
+        <div class="phones">
         <div class="phone">
           <p class="lock-date">Thursday, February 12</p>
           <p class="lock-time">6:20</p>
           <div class="card notification">
             <p class="top"><span>Brewed · Thu 2/12</span><span>now</span></p>
-            <strong><span class="spot">3 replies due<i class="highlight"></i></span></strong>
-            <p>1 event at 3pm · 2 to reconnect</p>
+            <strong><span class="spot"><svg class="chip chip-reply" viewBox="0 0 24 24" aria-hidden="true"><use href="#reply"/></svg>2 replies due<i class="highlight"></i></span></strong>
+            <p><svg class="chip chip-event" viewBox="0 0 24 24" aria-hidden="true"><use href="#event"/></svg>1 event at 3pm</p>
+            <p><svg class="chip chip-contact" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact"/></svg>2 to reconnect</p>
           </div>
+        </div>
+        <div class="phone today">
+          <img src="screens/today.webp" width="760" height="1676" loading="lazy" decoding="async"
+               alt="Brewed's Today page with made-up data. Three things are due now. First: reply to Jasmine Haddad, 2 days overdue, with a short reply ready to copy.">
+        </div>
         </div>
       </div>
     </div>
@@ -225,69 +246,91 @@
   <section class="chapter finder">
     <div class="stage split">
       <div class="words">
+        <svg class="mark sketch" viewBox="0 0 64 64" aria-hidden="true">
+          <path pathLength="1" d="M43 9C57 15 60 32 48 45S19 61 11 52 8 29 20 17 36 6 43 9z"/><path pathLength="1" d="M44 11C43 24 37 28 31 32S19 41 13 52"/>
+        </svg>
         <h2>Internships that fit you</h2>
         <p>Ranked for your skills and year, with the people you already know at each company.</p>
       </div>
       <div class="deck">
         <div class="card">
-          <p class="top"><strong>Marketing Intern</strong><span class="score">Score <b>78</b></span></p>
+          <p class="top"><strong><svg class="chip chip-internship" viewBox="0 0 24 24" aria-hidden="true"><use href="#internship"/></svg>Marketing Intern</strong><span class="score">Score <b>78</b></span></p>
           <p>Marigold Brands · Austin, TX · apply&nbsp;by&nbsp;Fri&nbsp;3/6</p>
           <p class="fit">Fits your marketing classes. Asks for some design work.</p>
-          <p class="rule know">You know 1 person here</p>
+          <p class="rule know"><svg class="chip chip-contact" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact"/></svg>You know 1 person here</p>
           <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
         </div>
         <div class="card">
-          <p class="top"><strong>Operations Intern</strong><span class="score">Score <b>83</b></span></p>
+          <p class="top"><strong><svg class="chip chip-internship" viewBox="0 0 24 24" aria-hidden="true"><use href="#internship"/></svg>Operations Intern</strong><span class="score">Score <b>83</b></span></p>
           <p>Evergreen Grid · Denver, CO · apply&nbsp;by&nbsp;Mon&nbsp;3/2</p>
           <p class="fit">Fits your Excel skills and your summer dates.</p>
-          <p class="rule know">You know 1 person here</p>
+          <p class="rule know"><svg class="chip chip-contact" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact"/></svg>You know 1 person here</p>
           <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
         </div>
         <div class="card">
-          <p class="top"><strong>Strategy Intern</strong><span class="score">Score <b>87</b></span></p>
+          <p class="top"><strong><svg class="chip chip-internship" viewBox="0 0 24 24" aria-hidden="true"><use href="#internship"/></svg>Strategy Intern</strong><span class="score">Score <b>87</b></span></p>
           <p>Starling Payments · Remote · apply&nbsp;by&nbsp;Fri&nbsp;2/27</p>
           <p class="fit">Fits your case club work. Open to sophomores.</p>
-          <p class="rule know">You know 1 person here</p>
+          <p class="rule know"><svg class="chip chip-contact" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact"/></svg>You know 1 person here</p>
           <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
         </div>
         <div class="card">
-          <p class="top"><strong>Data Analyst Intern</strong><span class="score">Score <b>94</b></span></p>
+          <p class="top"><strong><svg class="chip chip-internship" viewBox="0 0 24 24" aria-hidden="true"><use href="#internship"/></svg>Data Analyst Intern</strong><span class="score">Score <b>94</b></span></p>
           <p>Northwind Analytics · Boston, MA · apply&nbsp;by&nbsp;Fri&nbsp;2/20</p>
           <p class="fit">Fits your data classes and your SQL. Open to sophomores.</p>
-          <p class="rule know"><span class="spot">You know 2 people here<i class="highlight"></i></span></p>
+          <p class="rule know"><span class="spot"><svg class="chip chip-contact" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact"/></svg>You know 2 people here<i class="highlight"></i></span></p>
           <span class="fake-button">Save</span> <span class="fake-button">Reach out first</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. Outreach agent. A made-up person at the company chapter 5 ends on. The email really
-       passes Brewed's checks: tests/test_landing.py runs them on it. With motion on, main.js
-       types it out as you scroll, then ticks the checks one by one. -->
+  <!-- 6. Outreach agent. Nadia is made up, at the company chapter 5 ends on. Three steps share one
+       spot: two real screens from the demo, then the email. They play by themselves (main.js),
+       and scrolling on takes over: it types the email out, then ticks the checks one by one.
+       The email really passes Brewed's checks: tests/test_landing.py runs them on it. -->
   <section class="chapter outreach">
     <div class="stage split">
       <div class="words">
+        <svg class="mark sketch" viewBox="0 0 64 64" aria-hidden="true">
+          <path pathLength="1" d="M13 12h38a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9V21a9 9 0 0 1 9-9z"/><path pathLength="1" d="M8 19l18.5 15a9 9 0 0 0 11 0L56 19"/>
+        </svg>
         <h2>Say hi without the blank page</h2>
-        <p><span class="skip-if-tiny">Brewed drafts a short email from what you know about them, then checks it.</span> You review it, you send it.</p>
+        <p><span class="skip-if-tiny">Brewed drafts a short email from what you know about them, then checks it.</span> You review it, you send it. Still in testing.</p>
       </div>
-      <div class="email">
-        <p class="to"><span>To</span> Nadia, Northwind Analytics</p>
-        <p class="to"><span>Subject</span> <strong class="type">Your talk on forecasting</strong></p>
-        <div class="body">
-          <p class="type">Hi Nadia,</p>
-          <p class="type">Your talk on forecasting store demand stuck with me, especially the part about snow days. How did you decide what the model should ignore?</p>
-          <p class="type">I'm a sophomore studying data, and I'm building a small demand model for our campus café.</p>
-          <p class="type">Would you have 15 minutes for a quick call next week?</p>
-          <p><span class="type">Thanks,</span><br><span class="type">Alex</span></p>
+      <div class="walkthrough">
+        <!-- Hidden until main.js can make the buttons work. -->
+        <div class="steps" role="group" aria-label="Walkthrough" hidden>
+          <button class="step" type="button"><i></i><span><svg class="chip chip-internship" viewBox="0 0 24 24" aria-hidden="true"><use href="#internship"/></svg>Match</span></button>
+          <button class="step" type="button"><i></i><span><svg class="chip chip-contact" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact"/></svg>Alum</span></button>
+          <button class="step" type="button"><i></i><span><svg class="chip" viewBox="0 0 24 24" aria-hidden="true"><use href="#draft"/></svg>Draft</span></button>
+          <button class="play" type="button" aria-label="Play the walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="if-paused" d="M8.5 6v12l9.5-6z"/><path class="if-playing" d="M9 6.5v11M15 6.5v11"/></svg></button>
         </div>
-        <ul class="checks">
-          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Leads with them</li>
-          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Specific detail</li>
-          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>No made-up numbers</li>
-          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>A clear ask</li>
-          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>No buzzwords</li>
-          <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Short: 55 words</li>
-        </ul>
+        <div class="slides">
+          <img class="slide screen" src="screens/match.webp" width="1080" height="2049" loading="lazy" decoding="async"
+               alt="Brewed's Finder with made-up data. A match: Analytics Engineering Intern at Northwind Analytics, score 81, where you know Arjun Okafor and 14 more.">
+          <img class="slide screen" src="screens/alum.webp" width="1080" height="2049" loading="lazy" decoding="async"
+               alt="Brewed's Outreach page. Saved at Northwind Analytics: Nadia Whitlock, Data Scientist, who gave a talk on forecasting store demand.">
+          <div class="slide email">
+            <p class="to"><span>To</span> <svg class="chip chip-contact" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact"/></svg>Nadia, Northwind Analytics</p>
+            <p class="to"><span>Subject</span> <strong class="type">Your talk on forecasting</strong></p>
+            <div class="body">
+              <p class="type">Hi Nadia,</p>
+              <p class="type">I saw you went to Bayview too, so hello from campus. Your talk on forecasting store demand stuck with me, especially the part about snow days. How did you decide what the model should ignore?</p>
+              <p class="type">I'm a sophomore studying data, and I'm building a small demand model for our campus café.</p>
+              <p class="type">Would you have 15 minutes for a quick call next week?</p>
+              <p><span class="type">Thanks,</span><br> <span class="type">Alex</span></p>
+            </div>
+            <ul class="checks">
+              <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Leads with them</li>
+              <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Specific detail</li>
+              <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>No made-up numbers</li>
+              <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>A clear ask</li>
+              <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>No buzzwords</li>
+              <li><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.4"/></svg>Short: 66 words</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -316,7 +359,56 @@
        <figure><blockquote>What they said.</blockquote><figcaption>First name, school</figcaption></figure> -->
   <section class="quotes"></section>
 
-  <!-- 9. The end: morning again, with the mug coming up like the sun. It's the intro's
+  <!-- 9. Why I made this. Isaiah's own words: don't reword them. -->
+  <section class="aside note">
+    <div>
+      <svg class="mark sketch" viewBox="0 0 64 64" aria-hidden="true">
+        <path pathLength="1" d="M10 54C10 36 22 36 22 18"/><path pathLength="1" d="M26 50C26 30 38 30 38 10"/><path pathLength="1" d="M42 54C42 36 54 36 54 18"/>
+      </svg>
+      <h2>Why I made this</h2>
+    </div>
+    <div class="letter">
+      <p>I started reaching out to people on LinkedIn for coffee chats because I wanted to get ahead. Then I put too much on my plate, and I started missing emails and chats.</p>
+      <p>I tried putting everything on my calendar, but some days I'd still wake up and forget an email I had to send. I also couldn't keep track of who to follow up with. So I built something to do it for me, and that became Brewed.</p>
+      <p>I want it to help other students who are trying to stay connected with a lot going on. I'm still working on it.</p>
+      <p class="signed">Isaiah</p>
+    </div>
+  </section>
+
+  <!-- 10. Questions. Keep the answers true to the app and the privacy page. The browser opens and
+       closes them by itself; main.js only tells the scrolling that the page got longer. -->
+  <section class="aside faq">
+    <h2>Good questions</h2>
+    <div class="questions">
+        <details>
+          <summary>Who can use Brewed right now?</summary>
+          <p>Anyone with a Google account can try the demo, which is full of made-up people. This is an early version.</p>
+        </details>
+        <details>
+          <summary>Can I use it with my own email?</summary>
+          <p>Not yet. I'm still building and testing it with my own accounts first. If you'd want to try it when that changes, <a href="https://www.linkedin.com/in/isaiah-bomfim">message me on LinkedIn</a>.</p>
+        </details>
+        <details>
+          <summary>What does it read?</summary>
+          <p>In the demo, it can't see your Gmail or contacts. For me, it reads the emails LinkedIn sends me, plus school and job application emails, and a list of connections I exported myself. Claude, an AI made by Anthropic, processes those emails to write the summaries.</p>
+        </details>
+        <details>
+          <summary>Where is my data kept, and who can see it?</summary>
+          <p>If you try the demo, your email address and any feedback you send are saved in a private database, and only I can read them in the app. My own data is kept there too, and the <a href="https://isaiahbomfim.github.io/second-brain-privacy.html">privacy page</a> lists the services that handle it.</p>
+          <p>To have your data deleted, <a href="https://www.linkedin.com/in/isaiah-bomfim">message me on LinkedIn</a>.</p>
+        </details>
+        <details>
+          <summary>Does it send emails for me?</summary>
+          <p>No. The only email Brewed sends is my morning briefing, and that goes only to me. Drafting messages to other people is something I'm still testing, and those are never sent automatically.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>The demo is free, and there's no paid version.</p>
+        </details>
+    </div>
+  </section>
+
+  <!-- 11. The end: morning again, with the mug coming up like the sun. It's the intro's
        sticker, cut off at the bottom of the page. -->
   <section class="closing">
     <div class="closing-text">

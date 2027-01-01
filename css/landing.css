@@ -26,6 +26,13 @@
   --lp-line: #dedac7;
   --lp-phone: linear-gradient(var(--sb-bg), #2b1a14);
 
+  /* One color for each kind of thing, always with its icon and a word (.chip). They're squares
+     from the coffee palette, so they don't look like the round warmth dots. */
+  --lp-reply: var(--sb-parchment);
+  --lp-event: #8f9152;
+  --lp-internship: #8a6456;
+  --lp-contact: #f2efe9;          /* outlined, not filled: next to parchment, filled cream looks the same */
+
   /* Between chapters, one background turns into the next over this much of the page, like
      milk going into coffee. They start see-through, so they lie over what came before. */
   --lp-blend: 30vh;
@@ -165,6 +172,35 @@ strong { font-weight: var(--sb-weight-strong); }
    the browser repaint every card on every frame. */
 .gray .dot { --dot: var(--sb-text-secondary); }
 
+/* A kind of thing: replies, events, internships or people. */
+.chip {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: .45em;
+  padding: .22em;
+  border-radius: .4em;
+  vertical-align: -.42em;
+  color: var(--lp-ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chip-reply { background: var(--lp-reply); }
+.chip-event { background: var(--lp-event); }
+.chip-internship { background: var(--lp-internship); color: var(--sb-bar-text); }
+.chip-contact { padding: calc(.22em - 1.5px); border: 1.5px solid; color: var(--lp-contact); }
+.email .chip-contact { color: var(--lp-ink); }
+.step .chip:not([class*="-"]) { color: inherit; }   /* a draft isn't one of the four, so it has no color */
+
+/* A line drawing, in the same thick round line as the mug. main.js draws it as its chapter
+   arrives: every path is 1 long (pathLength), so an offset of 1 hides it and 0 is finished. */
+.sketch { display: block; width: 72px; height: 72px; margin-bottom: var(--sb-space-lg); color: var(--sb-accent); overflow: visible; }
+.finder .sketch { color: var(--lp-ink); }
+.sketch path { stroke-width: 5; stroke-dasharray: 1; }
+
 /* ---- 1. Hero ----------------------------------------------------------------------- */
 /* 90% of the screen, so the intro's headline always peeks in below it. */
 .hero-scroll { --hero: max(90vh, 340px); position: relative; }
@@ -276,11 +312,12 @@ strong { font-weight: var(--sb-weight-strong); }
 
 /* ---- 3. The morning briefing ---------------------------------------------------------- */
 .briefing { --blend: var(--lp-blend-to-sunrise); color: var(--lp-cream); }
-.briefing .stage { background: var(--lp-sunrise); padding: var(--lp-space-section) var(--sb-space-lg); overflow: clip; }
+.briefing .stage { background: var(--lp-sunrise); padding: var(--lp-space-section) var(--sb-space-lg) calc(var(--lp-blend) + var(--sb-space-lg)); overflow: clip; }
 .giant { font-size: var(--lp-size-headline); line-height: 1; letter-spacing: -.045em; text-align: center; }
 .blurred { display: none; }
 .scene {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: clamp(48px, 9vw, 128px);
@@ -288,10 +325,11 @@ strong { font-weight: var(--sb-weight-strong); }
 }
 .copy { max-width: 400px; }
 .copy .lead { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -.025em; font-weight: var(--sb-weight-strong); text-wrap: balance; }
-.copy p + p { margin-top: var(--sb-space-md); font-size: 18px; }
+.swap { display: grid; gap: var(--sb-space-sm); margin-top: var(--sb-space-md); font-size: 18px; }
+.moving .swap > p { grid-area: 1 / 1; }       /* one after the other, in the same place */
 
+.phones { flex: none; display: flex; gap: var(--sb-space-lg); }
 .phone {
-  flex: none;
   height: min(640px, 78vh);
   aspect-ratio: 9 / 19;
   padding: var(--sb-space-xxl) 12px;
@@ -305,7 +343,9 @@ strong { font-weight: var(--sb-weight-strong); }
 .lock-date { font-size: var(--sb-size-small); }
 .lock-time { font-size: 80px; font-weight: var(--sb-weight-strong); line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .notification { margin-top: var(--sb-space-xl); text-align: left; }
-.notification strong { margin: 6px 0; }
+.notification strong { margin: var(--sb-space-sm) 0; }
+.today { padding: 14px 0 0; background: var(--sb-bar); overflow: hidden; }
+.today img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .spot { position: relative; }
 .highlight { position: absolute; inset: -4px -8px; border: 2px solid var(--sb-accent); border-radius: var(--sb-radius-button); }
 
@@ -322,7 +362,9 @@ strong { font-weight: var(--sb-weight-strong); }
   white-space: nowrap;
   will-change: transform;
 }
-.moving .scene { position: absolute; inset: 0; margin: 0; }
+.moving .scene { position: absolute; inset: 0; flex-wrap: nowrap; margin: 0; padding: 0 var(--sb-space-lg); }
+.moving .phones { position: relative; display: block; }
+.moving .today { position: absolute; inset: 0; height: auto; box-shadow: none; }
 .moving .blurred {
   position: absolute;
   inset: 0 -10%;
@@ -340,7 +382,8 @@ strong { font-weight: var(--sb-weight-strong); }
 /* Laptops: the phone is drawn at its zoomed-in size and starts out smaller (main.js), so
    its text is sharp when the highlight lands. */
 @media (min-width: 641px) {
-  .moving .phone { scale: .74; height: 836px; }
+  .moving .phones { scale: .74; }
+  .moving .phone { height: 836px; }
   .moving .scene { padding-top: calc(var(--bar) + 20px); }     /* the phone's date clears the bar */
   .moving .notification { font-size: var(--sb-size-body); }
   .moving .notification strong { font-size: 22px; }
@@ -456,6 +499,30 @@ strong { font-weight: var(--sb-weight-strong); }
 /* ---- 6. Outreach agent --------------------------------------------------------------------- */
 .outreach { --blend: var(--lp-blend-to-coffee); }
 .outreach .stage { background: var(--lp-coffee); }
+
+/* The walkthrough's three steps. Without JavaScript they're simply one after the other. With
+   it (.ready), they share one spot, as big as the email, and only .on shows. The others are
+   see-through rather than hidden, so a screen reader always gets all three. */
+.slides { position: relative; display: grid; gap: var(--sb-space-lg); }
+.screen { display: block; width: 100%; height: auto; border: 1px solid var(--sb-border-strong); border-radius: var(--sb-radius-card); background: var(--sb-bg); box-shadow: 0 24px 64px rgb(0 0 0 / .4); }
+.ready .slide { grid-area: 1 / 1; opacity: 0; }
+.ready .screen { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; }
+.ready .slide.on { opacity: 1; }
+
+.steps { display: flex; gap: var(--sb-space-sm); margin-bottom: 12px; }
+.steps[hidden] { display: none; }
+.step, .play { min-height: 44px; padding: 0; border: 0; background: none; color: var(--sb-text-secondary); font: inherit; cursor: pointer; }
+.step { --done: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; text-align: left; font-size: var(--sb-size-small); }
+.step > i { display: block; height: 3px; border-radius: var(--sb-radius-pill); background: var(--sb-border-strong); overflow: hidden; }
+.step > i::after { content: ""; display: block; height: 100%; background: var(--sb-accent); transform: scaleX(var(--done)); transform-origin: left; }
+.step span { white-space: nowrap; }
+.step[aria-current] { color: var(--sb-text); font-weight: var(--sb-weight-strong); }
+.play { flex: none; display: grid; place-items: center; width: 44px; color: var(--sb-text); }
+.play svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.play .if-paused { fill: currentColor; }
+.play .if-playing, .playing .if-paused { display: none; }
+.playing .if-playing { display: inline; }
+.step:focus-visible, .play:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: 2px; border-radius: var(--sb-radius-sm); }
 .email {
   padding: var(--sb-space-lg) var(--sb-space-xl);
   border-radius: var(--sb-radius-card);
@@ -530,7 +597,57 @@ strong { font-weight: var(--sb-weight-strong); }
 .quotes blockquote { font-size: var(--lp-size-lead); line-height: 1.4; }
 .quotes figcaption { margin-top: var(--sb-space-sm); color: var(--sb-text-secondary); }
 
-/* ---- 9. The end ------------------------------------------------------------------------------ */
+/* ---- 9 and 10. Why I made this, and the questions ---------------------------------------------- */
+/* Same two columns as the chapters, on the page's own dark background, but not held in place. */
+.aside {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: start;
+  gap: var(--sb-space-xl) clamp(32px, 5vw, 80px);
+  padding: var(--lp-space-section) max(var(--sb-space-lg), (100vw - 1040px) / 2);
+}
+.faq { padding-top: calc(var(--lp-space-section) / 2); }
+.aside h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.letter { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.55; }
+.letter p + p { margin-top: var(--sb-space-md); }
+.letter .signed { margin-top: var(--sb-space-lg); font-weight: var(--sb-weight-section); color: var(--sb-accent); }
+
+.questions { border-bottom: 1px solid var(--sb-border-strong); }
+.questions details { border-top: 1px solid var(--sb-border-strong); }
+.questions summary {
+  position: relative;
+  padding: 20px 44px 20px 0;
+  font-size: 20px;
+  font-weight: var(--sb-weight-strong);
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+.questions summary::-webkit-details-marker { display: none; }
+/* The plus: two lines. Open, the upright one turns until it lies on the other, and it's a minus. */
+.questions summary::before, .questions summary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 6px;
+  width: 18px;
+  height: 2px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-accent);
+}
+.questions summary::after { rotate: 90deg; }
+.questions [open] summary::after { rotate: 0deg; }
+.questions summary:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: 2px; border-radius: var(--sb-radius-sm); }
+.questions p { max-width: 36em; font-size: 17px; line-height: 1.65; color: var(--sb-text-secondary); }
+.questions p + p { margin-top: var(--sb-space-md); }
+.questions p:last-child { padding-bottom: var(--sb-space-lg); }
+/* The space above and below makes a link 44px tall to tap, without moving the lines apart.
+   "relative" keeps that space on top of the next line's words, which would take the taps. */
+.questions a { position: relative; padding-block: 11px; color: var(--sb-text); text-underline-offset: 3px; white-space: nowrap; }
+.questions a:hover { color: var(--sb-accent); }
+.questions a:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: -6px; }
+
+/* ---- 11. The end ------------------------------------------------------------------------------ */
 .closing {
   display: flex;
   flex-direction: column;
@@ -570,20 +687,31 @@ strong { font-weight: var(--sb-weight-strong); }
   .intro .sticker { width: 106px; top: -94px; }
   .scene { flex-direction: column; gap: var(--sb-space-xl); }
   .copy { text-align: center; }
-  .copy p + p { margin-top: var(--sb-space-sm); font-size: var(--sb-size-body); }
+  .swap { margin-top: var(--sb-space-sm); font-size: var(--sb-size-body); }
+  .sketch { width: 48px; height: 48px; margin-bottom: var(--sb-space-sm); }
+  .copy .sketch { margin-inline: auto; }
+  .outreach .sketch { display: none; }      /* the walkthrough needs the room */
+  .phones { flex-direction: column; }
+  .today { aspect-ratio: 9 / 13; }          /* without motion: just the top of the page */
   /* The phone runs off the bottom of the screen, so it can be bigger. */
   .moving .scene { justify-content: flex-start; padding: max(9vh, var(--bar) + 20px) var(--sb-space-lg) 0; }
   .phone { height: auto; width: 304px; padding-top: 40px; }
-  .moving .phone { scale: .9; }
+  .today { padding-top: 12px; }
+  .moving .phones { scale: .9; }
+  .moving .phone { aspect-ratio: 9 / 19; }
   .blurred .card:nth-child(n+3) { display: none; }
   .warmth .split { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: var(--sb-space-xl); }
   .finder .split { grid-template: auto auto / minmax(0, 1fr); align-content: center; gap: var(--sb-space-xl); }
-  .outreach .split { grid-template: auto auto / minmax(0, 1fr); align-content: center; gap: var(--sb-space-lg); }
+  .outreach .split { grid-template: auto auto / minmax(0, 1fr); align-content: center; gap: var(--sb-space-md); }
   .brain .split { grid-template: auto auto / minmax(0, 1fr); align-content: center; gap: var(--sb-space-md); }
+  .aside { grid-template-columns: minmax(0, 1fr); gap: var(--sb-space-lg); }
+  .questions summary { font-size: var(--sb-size-section); }
+  .questions p { font-size: var(--sb-size-body); }
   .graph { width: min(100% + 32px, 56vh); margin: 0 -16px; }
   .warmths { margin-top: var(--sb-space-md); }
   .brain { --middle: 50% 68%; }
-  .email { padding: var(--sb-space-md) 20px; font-size: 15px; }
+  .steps { margin-bottom: var(--sb-space-sm); }
+  .email { padding: var(--sb-space-md); font-size: var(--sb-size-small); }
   .to { padding-bottom: 2px; }
   .to + .to { padding-bottom: 12px; }
   .body { padding: 12px 0 var(--sb-space-md); }
@@ -636,12 +764,17 @@ strong { font-weight: var(--sb-weight-strong); }
   .deck .card { padding: var(--sb-space-md); font-size: var(--sb-size-small); }
 }
 @media (max-width: 640px) and (max-height: 740px) {
-  .outreach .split { gap: var(--sb-space-md); }
+  .sketch { display: none; }
+  .outreach .skip-if-tiny { display: none; }
+  .outreach .split { gap: var(--sb-space-sm); }
   .outreach h2, .brain h2 { font-size: 32px; }
   .brain .split { gap: 0; }
   .graph { width: min(100% + 32px, 50vh); }
   .outreach .words p, .brain .words p { margin-top: var(--sb-space-sm); font-size: var(--sb-size-body); }
-  .email { font-size: 13px; }
+  .outreach .words p { margin-top: var(--sb-space-xs); font-size: var(--sb-size-small); }
+  .email { padding: 12px var(--sb-space-md); font-size: 13px; line-height: 1.45; }
+  .to + .to { padding-bottom: var(--sb-space-sm); }
+  .body { padding: var(--sb-space-sm) 0 12px; }
   .body p + p { margin-top: 6px; }
 }
 @media (max-width: 640px) and (max-height: 600px) {
@@ -668,15 +801,18 @@ strong { font-weight: var(--sb-weight-strong); }
   .moving .split { padding-top: calc(var(--bar) + 10px); padding-bottom: 10px; }
 }
 @media (max-width: 640px) and (max-height: 700px) {
-  .outreach .skip-if-tiny { display: none; }
   .scene { gap: 20px; }
   .moving .warmth .split { padding-top: calc(var(--bar) + var(--sb-space-md)); gap: 20px; }
   .warmth h2 { font-size: 34px; }
 }
 @media (max-width: 640px) and (max-height: 600px) {
-  .outreach .split { gap: 10px; }
+  .outreach .split { gap: var(--sb-space-xs); }
   .outreach h2 { font-size: 26px; }
-  .outreach .words p { margin-top: 2px; }
+  .outreach .words p { margin-top: 2px; font-size: 13px; }
+  .steps { margin-bottom: var(--sb-space-xs); }
+  .body br { display: none; }               /* "Thanks, Alex" on one line */
+  .steps { gap: var(--sb-space-xs); }
+  .step .chip { margin-right: .3em; }
   .email { padding: 8px 12px; line-height: 1.42; }
   .body { padding: 8px 0; }
   .body p + p { margin-top: 5px; }
@@ -688,10 +824,18 @@ strong { font-weight: var(--sb-weight-strong); }
   .words p { margin-top: 12px; font-size: var(--sb-size-body); }
   .warmths { margin-top: 12px; }
   .people { height: calc(100vh - var(--bar) - 40px); }
+  /* The walkthrough's buttons move under the words, so the email gets the whole height. */
+  .sketch { display: none; }
+  .outreach .split { grid-template-rows: auto auto; align-content: center; row-gap: 12px; }
+  .walkthrough { display: contents; }
+  .steps { grid-area: 2 / 1; margin: 0; }
+  .slides { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .outreach .words { align-self: end; }
   .email { padding-block: 8px; line-height: 1.4; }
+  .body br { display: none; }
   .graph { width: min(100%, 100vh - var(--bar) - 20px); }
   .moving .scene { padding-inline: var(--sb-space-lg); }
-  .phone { margin-top: 160px; }           /* so "3 replies due" clears the bar */
+  .phones { margin-top: 160px; }          /* so "2 replies due" clears the bar */
 }
 
 /* ---- Motion --------------------------------------------------------------------------- */
@@ -700,7 +844,12 @@ strong { font-weight: var(--sb-weight-strong); }
   .scroll-hint svg { animation: bounce 1.8s ease-in-out infinite; }
   .cup .steam { animation: steam 3.6s ease-in-out infinite; }
   .cup .steam:last-child { animation-delay: -1.8s; }
+  .ready .slide { translate: 20px 0; transition: opacity .35s ease, translate .35s ease; }
+  .ready .slide.on { translate: 0 0; }
+  .questions summary::after { transition: rotate .25s ease; }
+  .questions [open] p { animation: answer .25s ease; }
 }
+@keyframes answer { from { opacity: 0; translate: 0 -6px; } }
 @keyframes bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
 @keyframes steam {        /* the same as the app's (logo.py) */
   0%, 100% { opacity: .35; transform: translateY(1.5px); }
